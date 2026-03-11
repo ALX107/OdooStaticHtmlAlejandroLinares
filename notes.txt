@@ -1,0 +1,35 @@
+1. What do you find good/bad in this mock-up?
+
+The mock-up has a clean and modern visual hierarchy. The layout is well structured, with clear sections such as the hero area, features, testimonials, and FAQ. This makes the page easy to scan and understand.
+
+Another strong point is the use of cards and modular components. Elements like the credit card widget, the social proof cards, and the award cards are clearly separated blocks, which makes the interface visually organized and easier to translate into reusable UI components during development.
+
+The color palette is also consistent. The primary tone creates a recognizable visual identity while maintaining good contrast and readability.
+
+Finally, the mock-up already suggests a responsive structure. Most sections are based on two-column layouts that can naturally stack on smaller screens, which helps when implementing responsiveness.
+
+The mock-up includes several reusable elements such as cards, badges, and content previews which is great from a development perspective.
+
+2. What would you improve?
+
+Some UI elements could benefit from slightly more consistent spacing and component behavior.
+
+For example, several cards in the design have slightly different corner radii and visual weight. Standardizing the radius and spacing would make the interface feel more cohesive.
+
+The buttons in the mock-up use relatively sharp corners while other interface elements such as cards, badges, and avatars use softer rounded corners. Aligning these elements under a more consistent border-radius system would improve visual coherence and make the design language feel more intentional.
+
+Several sections use similar card treatments and visual density, which slightly reduces the strength of the page hierarchy. Introducing more contrast between primary sections and supporting content could guide the user’s attention more effectively.
+
+Also, it is important to have a dark mode to display correctly this page in the night.
+
+3. What would you change?
+
+While implementing the page, I made a few small adjustments to improve consistency and usability.
+
+One of the changes was using more rounded corners on buttons. Rounded buttons tend to feel more modern and approachable, and they visually match the soft style used in other parts of the interface. This also improves consistency with elements such as badges and cards.
+
+I also slightly refined the credit card component in the hero section. The original design works well visually, but I adjusted some spacing and layout details to make it cleaner and easier to implement as a reusable component.
+
+Another change was structuring many of the blocks as Bootstrap cards. This makes the layout easier to maintain and aligns well with a component-based approach. It also allowed me to reuse Bootstrap utilities for spacing, layout, and responsiveness.
+
+Overall, my goal was to stay faithful to the mock-up while making small improvements that increase consistency, usability, and maintainability from a development perspective.

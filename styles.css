@@ -1,0 +1,892 @@
+:root {
+  --primary: #714B67;
+  --secondary: #017E84;
+  --success: #28A745;
+  --warning: #F39C12;
+  --info: #17A2B8;
+  --dark: #1B1340;
+  --light: #F8F9FA;
+  --odoo-blue: #017E84;
+  --odoo-black-blue: #3C88F7;
+  --hero-bg: #3C88F7;
+  --cta-bg: #1B1340;
+  --footer-bg: #1B1340;
+  --card-border-radius: 16px;
+}
+
+/* =============================================
+   Base Styles
+   ============================================= */
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: #374151;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+/* =============================================
+   Navbar
+   ============================================= */
+.navbar {
+  background-color: var(--hero-bg) !important;
+  transition: box-shadow 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar.shadow-sm {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.navbar-brand img {
+  height: 28px; /* specific brand height */
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem !important;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #fff !important;
+}
+
+.navbar .btn-light {
+  font-size: 0.85rem;
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+  color: var(--odoo-blue);
+}
+
+/* =============================================
+   Hero Section
+   ============================================= */
+.hero-section {
+  background-color: var(--hero-bg);
+  color: #fff;
+  padding: 80px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-section::after {
+  content: '';
+  display: block;
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #fff;
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.hero-section h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.hero-section p.lead {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  max-width: 340px;
+}
+
+.trusted-by {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.trusted-logos {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.trusted-logos img {
+  height: 18px;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+.hero-card-wrapper {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+/* Custom Credit Card Layout */
+.hero-card {
+  /* Using Bootstrap card as base in HTML, but overriding here */
+  background-color: #1e1e2e;
+  border-radius: 16px 16px 80px 16px;
+  color: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 340px;
+  margin-left: auto;
+}
+
+.hero-card .chip-label {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.hero-card .transaction-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.hero-card .transaction-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-card .transaction-item:last-child {
+  margin-bottom: 0;
+}
+
+.hero-card .transaction-item .t-info {
+  flex: 1;
+}
+
+.hero-card .transaction-item .t-info .t-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-card .transaction-item .t-sub {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+.hero-card .transaction-item .t-amount {
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #03df81;
+}
+
+.hero-card .view-all {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.75rem;
+  transition: color 0.2s;
+  border-bottom: 1px dotted currentColor;
+}
+
+.hero-card .view-all:hover {
+  color: #fff;
+}
+
+/* Simulated Credit Card in Hero */
+.sim-credit-card {
+  background: linear-gradient(135deg, #4f566b, #303544);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.sim-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.sim-card-number {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.sim-card-meta {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sim-meta-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+.sim-meta-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sim-card-status {
+  background: rgba(3, 223, 129, 0.15);
+  color: #03df81;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* =============================================
+   Section Badges & Feature Sections
+   ============================================= */
+.section-badge {
+  display: inline-block;
+  background-color: #FFF3E0;
+  color: var(--warning);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50rem;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-badge.badge-teal {
+  background-color: #E0F7F7;
+  color: var(--odoo-blue);
+}
+
+.section-badge.badge-black-blue {
+  background-color: #E0F7F7;
+  color: var(--odoo-black-blue);
+}
+
+.feature-section {
+  padding: 80px 0;
+}
+
+.feature-section h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  color: #1B1340;
+  line-height: 1.2;
+}
+
+.feature-section p {
+  color: #6B7280;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Replaced custom .feature-image with Bootstrap classes in HTML + generic helper */
+.feature-image {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: relative;
+  height: 280px;
+}
+
+.feature-ui-preview {
+  /* Inherits from .card now */
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); /* Custom shadow */
+}
+
+.feature-ui-preview .preview-header {
+  background: #f5f5f5;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.feature-ui-preview .preview-header span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.feature-ui-preview .preview-header span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.feature-ui-preview .preview-header span:nth-child(2) {
+  background: #ffbd2e;
+}
+
+.feature-ui-preview .preview-header span:nth-child(3) {
+  background: #28c940;
+}
+
+.feature-ui-preview .preview-body {
+  padding: 1rem;
+}
+
+.feature-ui-preview .preview-item {
+  padding: 0.6rem 0.8rem;
+  background: #f9fafb;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.feature-ui-preview .preview-item:hover {
+  background: #e5e7eb;
+}
+
+.feature-ui-preview .preview-item.active {
+  background: var(--odoo-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.play-video-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--dark);
+  border-radius: 50rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.play-video-btn.top-left {
+  right: auto;
+  left: 0.75rem;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #4B5563;
+  margin-bottom: 0.5rem;
+}
+
+.check-list li::before {
+  content: '✓';
+  color: var(--success);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   Testimonials / Social Proof
+   ============================================= */
+.social-proof-section {
+  padding: 80px 0;
+  background-color: #FAFAFA;
+}
+
+.avatar-stack {
+  display: flex;
+}
+
+.avatar-stack img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -10px;
+  object-fit: cover;
+}
+
+.avatar-stack img:first-child {
+  margin-left: 0;
+}
+
+/* =============================================
+   Download Section
+   ============================================= */
+.download-section {
+  padding: 80px 0;
+}
+
+.download-section h2 {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 800;
+  color: #1B1340;
+}
+
+.download-section p {
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #1B1340;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.store-btn:hover {
+  opacity: 0.85;
+}
+
+.store-btn .store-icon {
+  font-size: 1.4rem;
+}
+
+.store-btn .store-text .store-sub {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  display: block;
+}
+
+.store-btn .store-text .store-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1.1;
+}
+
+/* =============================================
+   CTA Banner
+   ============================================= */
+.cta-banner {
+  background: var(--cta-bg);
+  border-radius: 0 50px 0 50px;
+  padding: 4rem 3.5rem;
+  color: #fff;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cta-banner h3 {
+  font-weight: 800;
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.cta-banner p {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.btn-cta {
+  background: #fff;
+  color: var(--cta-bg);
+  font-weight: 700;
+  border-radius: 50rem;
+  padding: 0.55rem 1.4rem;
+  white-space: nowrap;
+  transition: transform 0.2s;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-cta:hover {
+  transform: scale(1.03);
+}
+
+/* =============================================
+   Awards Section
+   ============================================= */
+.awards-section {
+  padding: 80px 0;
+}
+
+/* Transitioning custom .award-card to use Bootstrap .card */
+.award-card {
+  /* Additional styling on top of .card */
+  border-color: #EBEBEB;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+
+.award-card:hover {
+  border-color: var(--odoo-blue);
+  box-shadow: 0 8px 30px rgba(1, 126, 132, 0.15);
+  transform: translateY(-4px);
+}
+
+.award-card .award-logo {
+  height: 32px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
+}
+
+.award-card .stars {
+  color: var(--warning);
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+.stars .bi-star {
+  color: #E0E0E0;
+}
+
+.award-card .rating {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1B1340;
+}
+
+.award-card .reviews {
+  font-size: 0.72rem;
+  color: #9CA3AF;
+}
+
+.award-card .learn-more {
+  font-size: 0.78rem;
+  color: var(--odoo-blue);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.award-card .learn-more:hover {
+  text-decoration: underline;
+}
+
+.award-card p.description {
+  font-size: 0.8rem;
+  color: #6B7280;
+  line-height: 1.5;
+  margin: 0.5rem 0;
+}
+
+/* =============================================
+   FAQ / Accordion
+   ============================================= */
+.faq-section {
+  padding: 80px 0;
+  background: #FAFAFA;
+}
+
+.faq-section h2 {
+  font-weight: 800;
+  color: #1B1340;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.faq-section .subtitle {
+  color: #6B7280;
+  font-size: 0.9rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.accordion-item {
+  background: #fff;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 10px !important;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.accordion-button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1B1340;
+  background: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 10px !important;
+}
+
+.accordion-button:not(.collapsed) {
+  background: #f9fafb;
+  color: var(--primary);
+  box-shadow: none;
+}
+
+.accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23017E84' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.accordion-button:focus {
+  border-color: var(--odoo-blue);
+  box-shadow: 0 0 0 0.25rem rgba(1, 126, 132, 0.15);
+}
+
+.accordion-body {
+  font-size: 0.85rem;
+  color: #6B7280;
+  padding: 0 1.25rem 1rem;
+  line-height: 1.65;
+}
+
+/* =============================================
+   Final CTA
+   ============================================= */
+.final-cta {
+  padding: 80px 0;
+  text-align: center;
+}
+
+/* =============================================
+   Bottom CTA Banner
+   ============================================= */
+.bottom-cta-banner {
+  background: var(--cta-bg);
+  padding: 3rem 0;
+  color: #fff;
+}
+
+.bottom-cta-banner h3 {
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.bottom-cta-banner p {
+  opacity: 0.7;
+  font-size: 0.875rem;
+}
+
+/* =============================================
+   Footer
+   ============================================= */
+.site-footer {
+  background: var(--cta-bg);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 60px 0 30px;
+}
+.site-footer .footer-brand img {
+  height: 24px;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer .footer-desc {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  max-width: 220px;
+}
+
+.site-footer .footer-social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.site-footer .footer-social a {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.site-footer .footer-social a:hover {
+  color: #fff;
+}
+
+.site-footer h6 {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer ul li a {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.site-footer ul li a:hover {
+  color: #fff;
+}
+
+.site-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+/* =============================================
+   Utility Classes
+   ============================================= */
+.text-odoo-blue {
+  color: var(--odoo-blue) !important;
+}
+
+.btn-odoo {
+  background: var(--odoo-black-blue);
+  color: #fff;
+  padding: 0.6rem 1.6rem;
+  border-radius: 50rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.btn-odoo:hover {
+  opacity: 0.85;
+  color: white;
+  background: black;
+}
+
+.btn-outline-secondary {
+  color: #1B1340;
+  transition: all 0.2s;
+}
+
+.btn-outline-secondary:hover {
+  border-color: black;
+}
+
+/* Image Utilities to replace inline styles */
+.img-h-180 {
+  height: 180px;
+  object-fit: cover;
+}
+
+.filter-white {
+  filter: brightness(0) invert(1);
+}
+
+/* =============================================
+   Responsive Design
+   ============================================= */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 0 0;
+    text-align: center;
+  }
+
+  .hero-section p.lead {
+    max-width: 100%;
+  }
+
+  .hero-section .trusted-logos {
+    justify-content: center;
+  }
+
+  .hero-section .hero-card {
+    margin: 2rem auto;
+    max-width: 300px;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .cta-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .feature-section .feature-image,
+  .feature-section .feature-ui-preview {
+    margin-bottom: 2rem;
+  }
+
+  .feature-section {
+    padding: 60px 0;
+  }
+
+  .awards-section,
+  .faq-section,
+  .social-proof-section,
+  .download-section {
+    padding: 60px 0;
+  }
+
+  .final-cta {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand img {
+    height: 24px;
+  }
+
+  .hero-card {
+    max-width: 100% !important;
+  }
+
+  .cta-banner {
+    padding: 1.5rem;
+  }
+
+  .cta-banner h3 {
+    font-size: 1.1rem;
+  }
+
+  .bottom-cta-banner {
+    padding: 2rem 0;
+  }
+
+  .bottom-cta-banner h3 {
+    font-size: 1.3rem;
+  }
+
+  .award-card {
+    padding: 1rem 0.8rem;
+  }
+}
